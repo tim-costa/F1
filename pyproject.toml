@@ -1,0 +1,132 @@
+[project]
+name = "f1"
+version = "0.1.0"
+description = "Pipeline de dados históricos de corridas de Fórmula 1 (API OpenF1)"
+authors = [
+    {name = "Tim Costa",email = "doncrack56@gmail.com"}
+]
+readme = "README.md"
+requires-python = ">=3.12,<4.0"
+dependencies = [
+    "duckdb (>=2.0.1,<3.0.0)",
+    "httpx (>=0.29.0,<0.30.0)",
+    "pandas (>=3.1.2,<4.0.0)",
+    "pydantic (>=2.14.4,<3.0.0)",
+    "pydantic-settings (>=2.16.4,<3.0.0)",
+    "tenacity (>=9.2.1,<10.0.0)",
+    "streamlit (>=1.69.0,<2.0.0)",
+    "altair (>=6.4.0,<7.0.0)"
+]
+
+[project.scripts]
+f1 = "f1.main:main"
+
+[tool.poetry]
+packages = [{include = "f1", from = "src"}]
+
+[build-system]
+requires = ["poetry-core>=2.2,<3.0"]
+build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+dev = [
+    "mkdocs-material (>=9.8.3,<10.0.0)",
+    "mypy (>=2.5.0,<3.0.0)",
+    "pandas-stubs (>=3.1.2.261202,<4.0.0.0)",
+    "pytest (>=9.2.0,<10.0.0)",
+    "pytest-cov (>=7.1.0,<8.0.0)",
+    "ruff (>=0.17.8,<0.18.0)",
+    "taskipy (>=1.14.1,<2.0.0)"
+]
+
+[tool.taskipy.tasks]
+dashboard = { cmd = "streamlit run src/f1/dashboard/app.py", help = "Abre o dashboard em http://127.0.0.1:8501" }
+test = { cmd = "pytest", help = "Testes unitários e cobertura mínima" }
+lint = { cmd = "ruff check .", help = "Verifica o código, sem alterar" }
+format = { cmd = "ruff format .", help = "Formata o código" }
+docs = { cmd = "mkdocs serve", help = "Serve a documentação em http://127.0.0.1:8000" }
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "E", "W",   # pycodestyle: PEP 8
+    "F",        # Pyflakes: imports e variáveis não utilizados, nomes indefinidos
+    "I",        # isort: ordenação de imports
+    "N",        # pep8-naming: convenções de nomes
+    "D",        # pydocstyle: docstrings (PEP 257)
+    "ANN",      # flake8-annotations: type hints obrigatórios
+    "UP",       # pyupgrade: sintaxe moderna
+    "B",        # bugbear: bugs prováveis
+    "BLE",      # captura genérica de exceções
+    "TRY",      # tryceratops: tratamento de exceções
+    "S",        # bandit: segurança
+    "C4",       # comprehensions
+    "SIM",      # simplificações
+    "RET",      # fluxo de return
+    "ARG",      # argumentos não utilizados
+    "PTH",      # pathlib em vez de os.path
+    "DTZ",      # datetime sem timezone
+    "LOG", "G", # uso correto de logging
+    "T20",      # proíbe print
+    "ERA",      # código comentado
+    "PT",       # estilo do Pytest
+    "TID",      # imports relativos
+    "C90",      # complexidade ciclomática
+    "PLR",      # limites de complexidade e valores mágicos
+    "PGH",      # noqa e type: ignore sem código específico
+    "RUF",      # regras próprias, inclusive noqa desnecessário
+]
+ignore = [
+    "TRY003",   # mensagens descritivas diretamente no raise são aceitas
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = [
+    "ANN",      # anotações em testes são opcionais
+    "D",        # o nome do teste já descreve o comportamento
+    "PLR2004",  # valores literais são esperados em asserts
+    "S101",     # assert é a base do Pytest
+    "S105", "S106", # credenciais fictícias
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "all"
+
+[tool.ruff.format]
+docstring-code-format = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = [
+    "--import-mode=importlib",
+    "--strict-markers",
+    "--strict-config",
+    "--cov=f1",
+    "--cov-report=term-missing",
+    "-m", "not integration",
+]
+markers = [
+    "integration: testes que usam banco, rede, disco ou outro recurso real",
+]
+
+[tool.coverage.run]
+branch = true
+
+[tool.coverage.report]
+fail_under = 50
+show_missing = true
+
+[tool.mypy]
+packages = ["f1"]
+mypy_path = "src"
+strict = true
+plugins = ["pydantic.mypy"]

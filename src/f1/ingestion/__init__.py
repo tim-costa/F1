@@ -1,0 +1,1 @@
+"""Obtenção dos dados brutos."""

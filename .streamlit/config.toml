@@ -1,0 +1,12 @@
+[server]
+# Acessível somente neste computador.
+address = "127.0.0.1"
+port = 8501
+showEmailPrompt = false
+
+[client]
+# Oculta os atalhos de desenvolvimento e publicação.
+toolbarMode = "viewer"
+
+[browser]
+gatherUsageStats = false

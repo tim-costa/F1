@@ -1,0 +1,51 @@
+site_name: F1
+site_description: Documentação técnica do pipeline de corridas de Fórmula 1
+docs_dir: docs
+
+theme:
+  name: material
+  language: pt-BR
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+    - search.highlight
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/weather-night
+        name: Usar tema escuro
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/weather-sunny
+        name: Usar tema claro
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+nav:
+  - Início: index.md
+  - Arquitetura: architecture.md
+  - Desenvolvimento: development.md
+  - Configuração: configuration.md
+  - Módulos:
+      - Corridas: modules/race.md
+      - Dashboard: modules/dashboard.md
+  - Decisões:
+      - 0001 - DuckDB com partição por sessão: decisions/0001-duckdb-e-particao-por-sessao.md

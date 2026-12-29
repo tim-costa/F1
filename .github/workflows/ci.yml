@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Instalar Poetry
+        run: pipx install "poetry>=2.2,<3.0"
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: poetry
+
+      - name: Validar dependências
+        run: poetry check --lock
+
+      - name: Instalar dependências
+        run: poetry install --no-interaction
+
+      - name: Lint
+        run: poetry run ruff check .
+
+      - name: Formatação
+        run: poetry run ruff format --check .
+
+      - name: Testes unitários e cobertura
+        run: poetry run pytest
+
+      - name: Testes de integração
+        run: poetry run pytest tests/integration -m integration --no-cov
+
+      - name: Documentação
+        run: poetry run mkdocs build --strict

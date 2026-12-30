@@ -8,6 +8,14 @@ poetry install
 
 Se o Poetry reutilizar outro ambiente em vez de criar o do projeto, confira se a variável `VIRTUAL_ENV` está definida no terminal e remova-a. O caminho em uso aparece em `poetry env info --path`.
 
+Ative os hooks de pre-commit, uma vez por clone:
+
+```bash
+poetry run pre-commit install
+```
+
+A cada commit, eles validam o `poetry.lock` e executam o Ruff (lint com correção e formatação) nos arquivos alterados. Se um hook alterar arquivos, o commit é interrompido: revise, execute `git add` e faça o commit de novo. Os testes continuam no CI.
+
 ## Fluxo de trabalho
 
 1. Crie uma branch.
@@ -36,7 +44,7 @@ poetry run ruff check . --fix
 poetry run ruff format .
 ```
 
-Verificar, como no CI:
+Verificar antes do PR:
 
 ```bash
 poetry check --lock
@@ -48,7 +56,9 @@ poetry run pytest tests/integration -m integration --no-cov
 poetry run mkdocs build --strict
 ```
 
-O CI não executa o `mypy`; rode-o localmente.
+O CI não executa o `mypy` nem verifica a documentação nos PRs; rode os dois localmente.
+
+A cada push na `main`, depois que as verificações passam, o CI publica a documentação na branch `gh-pages` com `mkdocs gh-deploy`.
 
 ## Testes
 

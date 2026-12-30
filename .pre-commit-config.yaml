@@ -1,0 +1,24 @@
+# Hooks locais via Poetry: usam as versões do poetry.lock, as mesmas do CI.
+repos:
+  - repo: local
+    hooks:
+      - id: poetry-check
+        name: Validar dependências
+        entry: poetry check --lock
+        language: system
+        files: ^(pyproject\.toml|poetry\.lock)$
+        pass_filenames: false
+
+      - id: ruff-check
+        name: Lint
+        entry: poetry run ruff check --fix --force-exclude
+        language: system
+        types_or: [python, pyi]
+        require_serial: true
+
+      - id: ruff-format
+        name: Formatação
+        entry: poetry run ruff format --force-exclude
+        language: system
+        types_or: [python, pyi]
+        require_serial: true

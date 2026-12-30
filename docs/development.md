@@ -44,7 +44,7 @@ poetry run ruff check . --fix
 poetry run ruff format .
 ```
 
-Verificar, como no CI:
+Verificar antes do PR:
 
 ```bash
 poetry check --lock
@@ -56,7 +56,9 @@ poetry run pytest tests/integration -m integration --no-cov
 poetry run mkdocs build --strict
 ```
 
-O CI não executa o `mypy`; rode-o localmente.
+O CI não executa o `mypy` nem verifica a documentação nos PRs; rode os dois localmente.
+
+A cada push na `main`, depois que as verificações passam, o CI publica a documentação na branch `gh-pages` com `mkdocs gh-deploy`.
 
 ## Testes
 

@@ -8,6 +8,14 @@ poetry install
 
 Se o Poetry reutilizar outro ambiente em vez de criar o do projeto, confira se a variável `VIRTUAL_ENV` está definida no terminal e remova-a. O caminho em uso aparece em `poetry env info --path`.
 
+Ative os hooks de pre-commit, uma vez por clone:
+
+```bash
+poetry run pre-commit install
+```
+
+A cada commit, eles validam o `poetry.lock` e executam o Ruff (lint com correção e formatação) nos arquivos alterados. Se um hook alterar arquivos, o commit é interrompido: revise, execute `git add` e faça o commit de novo. Os testes continuam no CI.
+
 ## Fluxo de trabalho
 
 1. Crie uma branch.

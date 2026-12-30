@@ -764,6 +764,10 @@
 <div class="highlight"><pre><span></span><code>poetry<span class="w"> </span>install
 </code></pre></div>
 <p>Se o Poetry reutilizar outro ambiente em vez de criar o do projeto, confira se a variável <code>VIRTUAL_ENV</code> está definida no terminal e remova-a. O caminho em uso aparece em <code>poetry env info --path</code>.</p>
+<p>Ative os hooks de pre-commit, uma vez por clone:</p>
+<div class="highlight"><pre><span></span><code>poetry<span class="w"> </span>run<span class="w"> </span>pre-commit<span class="w"> </span>install
+</code></pre></div>
+<p>A cada commit, eles validam o <code>poetry.lock</code> e executam o Ruff (lint com correção e formatação) nos arquivos alterados. Se um hook alterar arquivos, o commit é interrompido: revise, execute <code>git add</code> e faça o commit de novo. Os testes continuam no CI.</p>
 <h2 id="fluxo-de-trabalho">Fluxo de trabalho<a class="headerlink" href="#fluxo-de-trabalho" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Crie uma branch.</li>
@@ -808,7 +812,7 @@
 <div class="highlight"><pre><span></span><code>poetry<span class="w"> </span>run<span class="w"> </span>ruff<span class="w"> </span>check<span class="w"> </span>.<span class="w"> </span>--fix
 poetry<span class="w"> </span>run<span class="w"> </span>ruff<span class="w"> </span>format<span class="w"> </span>.
 </code></pre></div>
-<p>Verificar, como no CI:</p>
+<p>Verificar antes do PR:</p>
 <div class="highlight"><pre><span></span><code>poetry<span class="w"> </span>check<span class="w"> </span>--lock
 poetry<span class="w"> </span>run<span class="w"> </span>ruff<span class="w"> </span>check<span class="w"> </span>.
 poetry<span class="w"> </span>run<span class="w"> </span>ruff<span class="w"> </span>format<span class="w"> </span>--check<span class="w"> </span>.
@@ -817,7 +821,8 @@ poetry<span class="w"> </span>run<span class="w"> </span>pytest
 poetry<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>tests/integration<span class="w"> </span>-m<span class="w"> </span>integration<span class="w"> </span>--no-cov
 poetry<span class="w"> </span>run<span class="w"> </span>mkdocs<span class="w"> </span>build<span class="w"> </span>--strict
 </code></pre></div>
-<p>O CI não executa o <code>mypy</code>; rode-o localmente.</p>
+<p>O CI não executa o <code>mypy</code> nem verifica a documentação nos PRs; rode os dois localmente.</p>
+<p>A cada push na <code>main</code>, depois que as verificações passam, o CI publica a documentação na branch <code>gh-pages</code> com <code>mkdocs gh-deploy</code>.</p>
 <h2 id="testes">Testes<a class="headerlink" href="#testes" title="Permanent link">&para;</a></h2>
 <ul>
 <li><code>tests/unit/</code> espelha <code>src/f1/</code> e não acessa rede nem banco. A cobertura mínima é de 50%.</li>
